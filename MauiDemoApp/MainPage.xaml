@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiDemoApp.ViewModels"
+             x:DataType="viewmodels:MainViewModel"
+             x:Class="MauiDemoApp.MainPage"
+             Title="Ostokset">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,*,Auto"
+        RowSpacing="16">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            
+        <Label
+            Text="Tähän näkymään tuodaan myöhemmin ostoslistatiedot."
+            FontSize="14" />
+        </VerticalStackLayout>
+
+        <CollectionView
+            Grid.Row="1"
+            EmptyView="Ostoksia ei ole vielä lisätty." />
+
+        <Button
+            Grid.Row="2"
+            Text="Lisää ostos"
+            Command="{Binding GoToAddOstosCommand}" />
+    </Grid>
+
+
+    
+
+</ContentPage>
