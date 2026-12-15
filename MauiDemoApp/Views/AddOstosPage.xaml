@@ -2,23 +2,38 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiDemoApp.Views.AddOstosPage"
-             Title="Lisää ostos">
-    <VerticalStackLayout
-        Padding="20"
-        Spacing="16">
+             Title="Lisää ostos"
+             HideSoftInputOnTapped="True">
+    <Grid RowDefinitions="*,Auto"
+      Padding="20">
+        <VerticalStackLayout Grid.Row="0"
+                         Spacing="16">
+            
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Nimi"
+                        FontAttributes="Bold" />
+                <Entry Placeholder="esim. Peruna 2 kg" 
+                       Text="{Binding Nimi}"/>
+            </VerticalStackLayout>
 
-        
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Lisätiedot"
+                        FontAttributes="Bold" />
+                <Editor Placeholder="esim. Lidl 2,5 €/kg"
+                        HeightRequest="120" 
+                        Text="{Binding Lisatiedot}"/>
+            </VerticalStackLayout>
 
-        
-        <Entry Placeholder="Ostoksen nimi" />
-        <Editor Placeholder="Lisätiedot" 
-                HeightRequest="120"/>
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox IsChecked="{Binding Pysyva}"/>
+                <Label Text="Pysyvä"
+                        VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            
+        </VerticalStackLayout>
 
-        <Button
-            Text="Tallenna"
-             />
+        <Button Grid.Row="1"
+            Text="Tallenna"/>
 
-    </VerticalStackLayout>
-
-
+    </Grid>
 </ContentPage>
