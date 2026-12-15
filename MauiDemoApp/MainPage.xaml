@@ -2,30 +2,67 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewmodels="clr-namespace:MauiDemoApp.ViewModels"
+             xmlns:models="clr-namespace:MauiDemoApp.Models"
              x:DataType="viewmodels:MainViewModel"
              x:Class="MauiDemoApp.MainPage"
-             Title="Ostokset">
+             Title="{Binding PageTitle}">
 
     <Grid
         Padding="20"
-        RowDefinitions="Auto,*,Auto"
-        RowSpacing="16">
+        RowDefinitions="*,Auto"
+        RowSpacing="12">
 
-        <VerticalStackLayout Grid.Row="0" Spacing="4">
+        <CollectionView Grid.Row="0"
+                        ItemsSource="{Binding Ostokset}"
+                        EmptyView="Ostoksia ei ole vielä lisätty">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Ostos">
+                    <Border Stroke="Green" 
+                            StrokeThickness="3"
+                            StrokeShape="RoundRectangle 8"
+                            BackgroundColor="White"
+                            
+                            Margin="0,0,0,8">
+                        <Grid  ColumnDefinitions="*,70">
+                            <VerticalStackLayout Grid.Column="0" Padding="12">
+                                <Label Text="{Binding Nimi}"
+                                       TextColor="Black"
+                                       FontSize="20"
+                                       FontAttributes="Bold"/>
+                                <Label Text="{Binding Lisatiedot}"
+                                       TextColor="Gray"
+                                       FontSize="12"
+                                       MaxLines="2"
+                                       LineBreakMode="TailTruncation"/>
+                            </VerticalStackLayout>
+                            <Grid Grid.Column="1" BackgroundColor="#E8F5E9">
+                            <Label Text="✓"
+                                   FontSize="32"
+                                   TextColor="#A5D6A7"
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
             
-        <Label
-            Text="Tähän näkymään tuodaan myöhemmin ostoslistatiedot."
-            FontSize="14" />
-        </VerticalStackLayout>
+        </CollectionView>
 
-        <CollectionView
-            Grid.Row="1"
-            EmptyView="Ostoksia ei ole vielä lisätty." />
+        <Grid
+            Grid.Row="1"  
+            ColumnDefinitions="*,*"
+            ColumnSpacing="12">
 
-        <Button
-            Grid.Row="2"
+
+            <Button Grid.Column="1"            
             Text="Lisää ostos"
             Command="{Binding GoToAddOstosCommand}" />
+
+            <Button Grid.Column="0"            
+            Text="Tyhjennä ostetut"
+             />
+        </Grid>
     </Grid>
 
 

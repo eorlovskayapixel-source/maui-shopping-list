@@ -1,0 +1,16 @@
+﻿namespace MauiDemoApp.Models
+{
+
+    
+    public class Ostos
+    {
+        public int Id { get; set; }
+        public string Nimi { get; set; } = string.Empty;
+        public string? Lisatiedot { get; set; }        
+        public bool Ostettu { get; set; } = false;
+        public bool Pysyva { get; set; } = false;
+        public int Jarjestys { get; set; }
+
+
+    }
+}
