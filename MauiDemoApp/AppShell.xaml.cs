@@ -8,6 +8,7 @@ namespace MauiDemoApp
             InitializeComponent();
             
             Routing.RegisterRoute(nameof(AddOstosPage), typeof(AddOstosPage));
+            Routing.RegisterRoute(nameof(AboutPage), typeof(AboutPage));
         }
     }
 }

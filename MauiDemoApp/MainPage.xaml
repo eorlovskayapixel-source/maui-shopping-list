@@ -6,6 +6,11 @@
              x:DataType="viewmodels:MainViewModel"
              x:Class="MauiDemoApp.MainPage"
              Title="{Binding PageTitle}">
+    
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Tietoja"
+                 Command="{Binding GoToAboutCommand}" />
+    </ContentPage.ToolbarItems>
 
     <Grid
         Padding="20"

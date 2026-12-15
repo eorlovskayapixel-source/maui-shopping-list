@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiDemoApp.Views.AboutPage"
+             Title="Tietoja">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Tietoja sovelluksesta"
+                   FontSize="28"
+                   FontAttributes="Bold" />
+
+            <Label Text="(lyhyt kuvaus sovelluksesta)" />
+
+            <Label Text="Käyttöohje"
+                   FontSize="20"
+                   FontAttributes="Bold" />
+
+            <Label Text="(miten sovellusta käytetään)" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

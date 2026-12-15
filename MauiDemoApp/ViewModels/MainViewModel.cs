@@ -26,24 +26,17 @@ namespace MauiDemoApp.ViewModels
             });
         }
 
-        [RelayCommand]
-        private void AddTestOstos() 
-        {
-            int nextId = Ostokset.Count + 1;
-
-            Ostokset.Add(new Ostos
-            {
-                Id = nextId,
-                Nimi = $"TestiOstos {nextId}",
-                Ostettu = false,
-                Jarjestys = nextId
-            });
-        }
-
+        
         [RelayCommand]
         private async Task GoToAddOstos()
         {
             await Shell.Current.GoToAsync(nameof(AddOstosPage));
+        }
+
+        [RelayCommand]
+        private async Task GoToAbout()
+        {
+            await Shell.Current.GoToAsync(nameof(AboutPage));
         }
     }
 }
