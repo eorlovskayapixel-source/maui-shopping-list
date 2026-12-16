@@ -14,10 +14,20 @@
 
     <Grid
         Padding="20"
-        RowDefinitions="*,Auto"
+        RowDefinitions="Auto,*,Auto"
         RowSpacing="12">
 
-        <CollectionView Grid.Row="0"
+        <HorizontalStackLayout Grid.Row="0" Spacing="8">
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                       IsVisible="{Binding IsLoading}"
+                       HeightRequest="16"
+                       WidthRequest="16" />
+            <Label Text="{Binding StatusMessage}"
+                    FontSize="12"
+                    TextColor="Gray" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Ostokset}"
                         EmptyView="Ostoksia ei ole vielä lisätty">
             <CollectionView.ItemTemplate>
@@ -55,7 +65,7 @@
         </CollectionView>
 
         <Grid
-            Grid.Row="1"  
+            Grid.Row="2"  
             ColumnDefinitions="*,*"
             ColumnSpacing="12">
 

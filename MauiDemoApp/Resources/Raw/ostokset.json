@@ -1,0 +1,42 @@
+﻿[
+  {
+    "id": 1,
+    "nimi": "Peruna 2 kg",
+    "lisatiedot": "Lidl 1,5 €/kg",
+    "ostettu": false,
+    "pysyva": false,
+    "jarjestys": 1
+  },
+  {
+    "id": 2,
+    "nimi": "Maito 2 l",
+    "lisatiedot": "",
+    "ostettu": false,
+    "pysyva": true,
+    "jarjestys": 2
+  },
+  {
+    "id": 3,
+    "nimi": "Leipä",
+    "lisatiedot": "ruisleipä tai kaurasämpylät",
+    "ostettu": false,
+    "pysyva": false,
+    "jarjestys": 3
+  },
+  {
+    "id": 4,
+    "nimi": "Kananmunat 10 kpl",
+    "lisatiedot": "Prisma 2,9 €",
+    "ostettu": true,
+    "pysyva": false,
+    "jarjestys": 4
+  },
+  {
+    "id": 5,
+    "nimi": "Kahvi",
+    "lisatiedot": "Juhla Mokka 500 g",
+    "ostettu": true,
+    "pysyva": true,
+    "jarjestys": 5
+  }
+]
