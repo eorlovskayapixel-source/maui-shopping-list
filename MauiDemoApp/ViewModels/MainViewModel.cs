@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Collections.Specialized;
 using MauiDemoApp.Views;
 using MauiDemoApp.Models;
 using MauiDemoApp.Services;
@@ -20,6 +21,40 @@ namespace MauiDemoApp.ViewModels
             }
         }
 
+        public int OstosMaara => Ostokset.Count;
+
+        public int Ostettavat
+        {
+            get
+            {
+                int maara = 0;
+                foreach (Ostos ostos in Ostokset)
+                {
+                    if (ostos.Ostettu == false)
+                    {
+                        maara = maara + 1;
+                    }
+                }
+                return maara;
+            }
+        }
+
+        public int Ostetut
+        {
+            get
+            {
+                int maara = 0;
+                foreach (Ostos ostos in Ostokset)
+                {
+                    if (ostos.Ostettu == true)
+                    {
+                        maara = maara + 1;
+                    }
+                }
+                return maara;
+            }
+        }
+
         [ObservableProperty]
         private string _pageTitle = "Ostoslista";
 
@@ -32,6 +67,7 @@ namespace MauiDemoApp.ViewModels
         public MainViewModel(OstosRepo repo) 
         { 
             this._repo = repo;
+            Ostokset.CollectionChanged += OnOstoksetChanged;
         }
 
         
@@ -47,7 +83,7 @@ namespace MauiDemoApp.ViewModels
                 StatusMessage = "Ladataan...";
 
                 await _repo.LoadAsync();
-                StatusMessage = $"Ladattu {Ostokset.Count} ostosta.";
+                StatusMessage = string.Empty; 
             }
             catch (Exception ex) 
             {
@@ -56,6 +92,7 @@ namespace MauiDemoApp.ViewModels
             finally 
             { 
                 IsLoading = false;
+               
             }
         }
 
@@ -74,13 +111,27 @@ namespace MauiDemoApp.ViewModels
         }
 
         [RelayCommand]
-        private void DeleteOstos(Ostos ostos) 
+        private async Task DeleteOstos(Ostos ostos) 
         { 
             if (ostos is null)
                 return;
+            try 
+            {
+                await _repo.RemoveAsync(ostos);
+                StatusMessage = $"Ostos poistettu. Ostoksia yhteensä: {Ostokset.Count}";
+            } 
+            catch (Exception ex) 
+            {
+                StatusMessage = $"Poistaminen epäonnistui: {ex.Message}";
+            }
+            
+        }
 
-            _repo.Remove(ostos);
-            StatusMessage = $"Ostos poistettu. Ostoksia yhteensä: {Ostokset.Count}";
+        private void OnOstoksetChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            OnPropertyChanged(nameof(OstosMaara)); //готовый метод из ObservableObject, который отправляет сигнал «свойство изменилось».
+            OnPropertyChanged(nameof(Ostettavat));
+            OnPropertyChanged(nameof(Ostetut));            
         }
     }
 }

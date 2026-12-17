@@ -45,9 +45,18 @@ namespace MauiDemoApp.ViewModels
                 Pysyva = Pysyva
             };
 
-            _repo.Add(newOstos);
+            try 
+            {
+                await _repo.AddAsync(newOstos);
 
-            await Shell.Current.GoToAsync("..");
+                await Shell.Current.GoToAsync("..");
+            } 
+            catch (Exception ex) 
+            { 
+                ValidationMessage = $"Tallentaminen epäonnistui: {ex.Message}";
+            }
+
+            
         }
 
         [RelayCommand]

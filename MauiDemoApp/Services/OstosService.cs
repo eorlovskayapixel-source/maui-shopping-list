@@ -1,31 +1,60 @@
-﻿// Services/OstosService.cs (Service)
-using System.Text.Json;
+﻿using System.Text.Json;
 using MauiDemoApp.Models;
 
-namespace MauiDemoApp.Services
+namespace MauiDemoApp.Services;
+
+public class OstosService
 {
-    public class OstosService
+    private const string FileName = "ostokset.json";
+
+    private readonly JsonSerializerOptions _jsonOptions = new()
     {
-        public async Task<List<Ostos>> LoadOstoksetAsync()
+        PropertyNameCaseInsensitive = true, //"nimi" = "Nimi" = "NIMI"
+        WriteIndented = true //kaunis JSON
+    };
+
+    private string DataFilePath =>
+        Path.Combine(FileSystem.AppDataDirectory, FileName);
+
+    public async Task<List<Ostos>> LoadOstoksetAsync()
+    {
+        if (!File.Exists(DataFilePath))
         {
-            using Stream stream = await FileSystem.Current.OpenAppPackageFileAsync("ostokset.json");//получаем файл в виде  потока бит
-            using StreamReader reader = new StreamReader(stream);
+            List<Ostos> initialOstokset = await LoadInitialOstoksetAsync();
+            await SaveOstoksetAsync(initialOstokset);// tallennetaan heti AppDataDirectoryyn
+            return initialOstokset;
+        }
 
-            string json = await reader.ReadToEndAsync();//получили здоровую строку 
+        string json = await File.ReadAllTextAsync(DataFilePath);
 
-            JsonSerializerOptions options = new JsonSerializerOptions();//а потом пойдем ее превращать в список обьектов
-            options.PropertyNameCaseInsensitive = true;// не обращая внимание на регистр (Nimi = nimi)
+        List<Ostos>? lista = JsonSerializer.Deserialize<List<Ostos>>(json, _jsonOptions);
 
-            List<Ostos>? lista = JsonSerializer.Deserialize<List<Ostos>>(json, options);
-
-            if (lista == null)
-            {
-                return new List<Ostos>();
-            }
-            else
-            {
-                return lista;
-            }
+        if (lista == null)
+        {
+            return new List<Ostos>();
+        }
+        else
+        {
+            return lista;
         }
     }
+
+    public async Task SaveOstoksetAsync(IEnumerable<Ostos> ostokset) // IEnumerable, koska metodia kutsutaan sekä List<Ostos>:lla (LoadOstoksetAsync) että ObservableCollection<Ostos>:lla (OstosRepo)
+    {
+        string json = JsonSerializer.Serialize(ostokset, _jsonOptions);
+        await File.WriteAllTextAsync(DataFilePath, json);
+    }
+
+    private async Task<List<Ostos>> LoadInitialOstoksetAsync()
+    {
+        using Stream stream =
+            await FileSystem.Current.OpenAppPackageFileAsync(FileName);
+
+        using StreamReader reader = new(stream);
+        string json = await reader.ReadToEndAsync();
+
+        // ks. täysi muoto ylempää
+        return JsonSerializer.Deserialize<List<Ostos>>(json, _jsonOptions) ?? new List<Ostos>();
+    }
 }
+

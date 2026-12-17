@@ -36,14 +36,16 @@ namespace MauiDemoApp.Services
             IsLoaded = true;
         }
 
-        public void Add(Ostos ostos)
+        public async Task AddAsync(Ostos ostos)
         {
             Ostokset.Add(ostos);
+            await SaveAsync();
         }
 
-        public void Remove(Ostos ostos)
+        public async Task RemoveAsync(Ostos ostos)
         {
             Ostokset.Remove(ostos);
+            await SaveAsync();
         }
 
         public int GetNextId()
@@ -66,6 +68,11 @@ namespace MauiDemoApp.Services
 
                 return suurin + 1;
             }
+        }
+
+        private async Task SaveAsync() 
+        {
+            await _ostosService.SaveOstoksetAsync(Ostokset);
         }
 
     }
