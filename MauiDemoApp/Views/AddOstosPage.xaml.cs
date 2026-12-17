@@ -3,9 +3,9 @@ namespace MauiDemoApp.Views;
 
 public partial class AddOstosPage : ContentPage
 {
-	public AddOstosPage()
+	public AddOstosPage(AddOstosViewModel viewModel)
 	{
 		InitializeComponent();
-        BindingContext = new AddOstosViewModel();
+        BindingContext = viewModel;
     }
 }

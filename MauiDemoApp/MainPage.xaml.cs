@@ -1,28 +1,27 @@
 ﻿using MauiDemoApp.Views;
 using MauiDemoApp.ViewModels;
 
+
 namespace MauiDemoApp
 {
     public partial class MainPage : ContentPage
     {
-        private readonly MainViewModel viewModel;
+        private readonly MainViewModel _viewModel;
          
-        public MainPage()
+        public MainPage(MainViewModel viewModel)
         {
             InitializeComponent();
 
-            viewModel = new MainViewModel();
-            BindingContext = viewModel;
+            this._viewModel = viewModel;
+            BindingContext = _viewModel;
         }
 
         protected override void OnAppearing()
         {
             base.OnAppearing();
 
-            if (viewModel.Ostokset.Count == 0) 
-            {
-                viewModel.LoadOstoksetCommand.Execute(null);
-            }
+            _viewModel.LoadOstoksetCommand.Execute(null);
+            
         }
         
     }

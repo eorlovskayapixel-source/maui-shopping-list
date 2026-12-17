@@ -5,6 +5,7 @@
              xmlns:models="clr-namespace:MauiDemoApp.Models"
              x:DataType="viewmodels:MainViewModel"
              x:Class="MauiDemoApp.MainPage"
+             x:Name="MainPageRoot"
              Title="{Binding PageTitle}">
     
     <ContentPage.ToolbarItems>

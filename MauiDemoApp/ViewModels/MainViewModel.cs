@@ -10,20 +10,31 @@ namespace MauiDemoApp.ViewModels
 {
     public partial class MainViewModel: ObservableObject
     {
-        private readonly OstosService _ostosService = new();
+        private readonly OstosRepo _repo;
+
+        public ObservableCollection<Ostos> Ostokset // lyh: public ObservableCollection<Ostos> Ostokset => repo.Ostokset;
+        {
+            get
+            {
+                return _repo.Ostokset;
+            }
+        }
+
+        [ObservableProperty]
+        private string _pageTitle = "Ostoslista";
+
+        [ObservableProperty]
+        private string _statusMessage = "Ei ole vielä ladattu.";
+
+        [ObservableProperty]
+        private bool _isLoading;
+
+        public MainViewModel(OstosRepo repo) 
+        { 
+            this._repo = repo;
+        }
+
         
-        [ObservableProperty]
-        private string pageTitle = "Ostoslista";
-
-        [ObservableProperty]
-        private string statusMessage = "Ei ole vielä ladattu.";
-
-        [ObservableProperty]
-        private bool isLoading;
-
-
-
-        public ObservableCollection<Ostos> Ostokset { get; } = new();
 
         [RelayCommand]
         private async Task LoadOstokset()
@@ -35,14 +46,7 @@ namespace MauiDemoApp.ViewModels
                 IsLoading = true;
                 StatusMessage = "Ladataan...";
 
-                List<Ostos> ostokset = await _ostosService.LoadOstoksetAsync();//это временный список
-
-                Ostokset.Clear();//на случай если в списке уже что то было его надо очистить
-
-                foreach (Ostos ostos in ostokset) 
-                { 
-                    Ostokset.Add(ostos);//а тут уже то самое обновляемое в интерфейске свойство
-                }
+                await _repo.LoadAsync();
                 StatusMessage = $"Ladattu {Ostokset.Count} ostosta.";
             }
             catch (Exception ex) 
@@ -67,6 +71,16 @@ namespace MauiDemoApp.ViewModels
         private async Task GoToAbout()
         {
             await Shell.Current.GoToAsync(nameof(AboutPage));
+        }
+
+        [RelayCommand]
+        private void DeleteOstos(Ostos ostos) 
+        { 
+            if (ostos is null)
+                return;
+
+            _repo.Remove(ostos);
+            StatusMessage = $"Ostos poistettu. Ostoksia yhteensä: {Ostokset.Count}";
         }
     }
 }

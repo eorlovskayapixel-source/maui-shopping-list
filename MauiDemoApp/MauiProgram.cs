@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using MauiDemoApp.Services;
+using MauiDemoApp.ViewModels;
+using MauiDemoApp.Views;
 
 namespace MauiDemoApp
 {
@@ -18,6 +21,14 @@ namespace MauiDemoApp
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            builder.Services.AddSingleton<OstosService>();
+            builder.Services.AddSingleton<OstosRepo>();
+
+            builder.Services.AddTransient<MainViewModel>();
+            builder.Services.AddTransient<AddOstosViewModel>();
+
+            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<AddOstosPage>();
 
             return builder.Build();
         }
