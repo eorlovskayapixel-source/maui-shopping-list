@@ -7,119 +7,185 @@
              x:Class="MauiDemoApp.MainPage"
              x:Name="MainPageRoot"
              Title="{Binding PageTitle}">
-    
+
+    <!-- Yläpalkki: siirtyminen Tietoja-sivulle -->
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Tietoja"
-                 Command="{Binding GoToAboutCommand}" />
+                     Command="{Binding GoToAboutCommand}" />
     </ContentPage.ToolbarItems>
 
-    <Grid
-        Padding="20,0,20,20"
-        RowDefinitions="Auto,*,Auto"
-        RowSpacing="12">
-
-        <VerticalStackLayout Grid.Row="0" Spacing="2">
-
-            <Label HorizontalOptions="Center" FontSize="14">
+    <!-- Sivun pääasettelu: laskurit, ostoslista ja painikkeet -->
+    <Grid Padding="20,0,20,20"
+          RowDefinitions="Auto,*,Auto"
+          RowSpacing="12">
+        
+        
+        <!-- Rivi 0: laskurit ja latauksen tila -->
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="2">
+            <Label HorizontalOptions="Center"
+                   FontSize="14">
                 <Label.FormattedText>
                     <FormattedString>
                         <Span Text="🛒 " />
-                        <Span Text="{Binding Ostettavat}" TextColor="#008000" FontAttributes="Bold" />
-                        <Span Text="  ·  ✓ " TextColor="Gray" />
-                        <Span Text="{Binding Ostetut}" TextColor="Gray" />                        
+                        <Span Text="{Binding Ostettavat}"
+                              TextColor="#008000"
+                              FontAttributes="Bold" />
+                        <Span Text="  ·  ✓ "
+                              TextColor="Gray" />
+                        <Span Text="{Binding Ostetut}"
+                              TextColor="Gray" />
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
-
-            <HorizontalStackLayout HorizontalOptions="Start" Spacing="8">
+            
+            <!-- Latausindikaattori ja virheilmoitus -->
+            <HorizontalStackLayout HorizontalOptions="Start"
+                                   Spacing="8">
                 <ActivityIndicator IsRunning="{Binding IsLoading}"
-                           IsVisible="{Binding IsLoading}"
-                           HeightRequest="16"
-                           WidthRequest="16" />
+                                   IsVisible="{Binding IsLoading}"
+                                   HeightRequest="16"
+                                   WidthRequest="16" />
                 <Label Text="{Binding StatusMessage}"
-                        FontSize="12"
-                        TextColor="Gray" />
-            </HorizontalStackLayout>      
-
+                       FontSize="12"
+                       TextColor="Gray" />
+            </HorizontalStackLayout>
         </VerticalStackLayout>
+        
 
+        <!-- Rivi 1: ryhmitelty ostoslista (Ostettavat / Ostetut) -->
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Ostokset}"
                         IsGrouped="True"
                         EmptyView="Ostoksia ei ole vielä lisätty">
+            
+            <!-- Ryhmän otsikko, piilotetaan kun ryhmä on tyhjä -->
             <CollectionView.GroupHeaderTemplate>
                 <DataTemplate x:DataType="models:OstosRyhma">
                     <Label Text="{Binding Otsikko}"
-               FontAttributes="Bold"
-               Margin="0,12,0,4" />
+                           FontAttributes="Bold"
+                           Margin="0,12,0,4">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding Count}"
+                                         Value="0">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>                    
                 </DataTemplate>
             </CollectionView.GroupHeaderTemplate>
-
+            
+            <!-- Ostoskortti -->
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Ostos">
-                    <Border Stroke="Green" 
-                            StrokeThickness="3"
-                            StrokeShape="RoundRectangle 8"
-                            BackgroundColor="White"
-                            
-                            Margin="0,0,0,8">
-                        <Grid  ColumnDefinitions="*,70">
-                            <VerticalStackLayout Grid.Column="0" Padding="12">
+                    <!-- Pyyhkäisy oikealle: ostos siirtyy ryhmänsä loppuun -->
+                    <SwipeView>
+                        <SwipeView.LeftItems>
+                            <SwipeItems Mode="Execute">
+                                <SwipeItem Text="Siirrä loppuun"
+                                           BackgroundColor="Gray"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=MoveToEndCommand, x:DataType=viewmodels:MainViewModel}"
+                                           CommandParameter="{Binding .}" />
+                            </SwipeItems>
+                        </SwipeView.LeftItems>
+                        <!-- Kortin kehys, ostetulla ostoksella harmaa -->
+                        <Border Stroke="Green"
+                                StrokeThickness="3"
+                                StrokeShape="RoundRectangle 8"
+                                BackgroundColor="White"
+                                Margin="0,0,0,8">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding Ostettu}"
+                                             Value="True">
+                                    <Setter Property="Stroke"
+                                            Value="LightGray" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Grid  ColumnDefinitions="*,70">
+                                <!-- Vasen osa: nimi ja lisätiedot, napautus avaa muokkaussivun -->
+                                <VerticalStackLayout Grid.Column="0"
+                                                     Padding="12">
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=GoToEditOstosCommand, x:DataType=viewmodels:MainViewModel}"
+                                                              CommandParameter="{Binding .}" />
+                                    </VerticalStackLayout.GestureRecognizers>
 
-                                <VerticalStackLayout.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=GoToEditOstosCommand, x:DataType=viewmodels:MainViewModel}"
-                                        CommandParameter="{Binding .}" />
-                                </VerticalStackLayout.GestureRecognizers>
+                                    <Label Text="{Binding Nimi}"
+                                           TextColor="Black"
+                                           FontSize="20"
+                                           FontAttributes="Bold">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Ostettu}"
+                                                         Value="True">
+                                                <Setter Property="TextColor"
+                                                        Value="Gray" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
 
-                                <Label Text="{Binding Nimi}"
-                                       TextColor="Black"
-                                       FontSize="20"
-                                       FontAttributes="Bold"/>
-                                <Label Text="{Binding Lisatiedot}"
-                                       TextColor="Gray"
-                                       FontSize="12"
-                                       MaxLines="2"
-                                       LineBreakMode="TailTruncation"/>
-                            </VerticalStackLayout>
-                            <Grid Grid.Column="1" BackgroundColor="#E8F5E9">
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=EditStatusCommand, x:DataType=viewmodels:MainViewModel}"
-        CommandParameter="{Binding .}" />
-                                </Grid.GestureRecognizers>
-                                <Label Text="✓"
-                                   FontSize="32"
-                                   TextColor="#A5D6A7"
-                                   HorizontalOptions="Center" 
-                                   VerticalOptions="Center"/>
+                                    <Label Text="{Binding Lisatiedot}"
+                                           TextColor="Gray"
+                                           FontSize="12"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                                <!-- Oikea osa: ✓-painike vaihtaa ostettu-tilan -->
+                                <Grid Grid.Column="1"
+                                      BackgroundColor="Green">
+                                    <Grid.Triggers>
+                                        <DataTrigger TargetType="Grid"
+                                                     Binding="{Binding Ostettu}"
+                                                     Value="True">
+                                            <Setter Property="BackgroundColor"
+                                                    Value="LightGray" />
+                                        </DataTrigger>
+                                    </Grid.Triggers>
+
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=EditStatusCommand, x:DataType=viewmodels:MainViewModel}"
+                                                              CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                    <Label Text="✓"
+                                           FontSize="32"
+                                           TextColor="#A5D6A7"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label"
+                                                         Binding="{Binding Ostettu}"
+                                                         Value="True">
+                                                <Setter Property="TextColor"
+                                                        Value="White" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                </Grid>
                             </Grid>
-                        </Grid>
-                    </Border>
+                        </Border>
+                    </SwipeView>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-            
-            
         </CollectionView>
 
-        
-        <Grid
-            Grid.Row="2"  
-            ColumnDefinitions="*,*"
-            ColumnSpacing="12">
+        <!-- Rivi 2: Tyhjennä ostetut ja Lisää ostos -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
 
+            <Button Grid.Column="1"
+                    Text="Lisää ostos"
+                    Command="{Binding GoToAddOstosCommand}" />
 
-            <Button Grid.Column="1"            
-            Text="Lisää ostos"
-            Command="{Binding GoToAddOstosCommand}" />
-
-            <Button Grid.Column="0"            
-            Text="Tyhjennä ostetut"
-             />
+            <Button Grid.Column="0"
+                    Text="Tyhjennä ostetut"
+                    Command="{Binding RemoveAllOstetutCommand}" />
         </Grid>
     </Grid>
 
 
-    
+
 
 </ContentPage>

@@ -10,13 +10,23 @@
                    FontSize="28"
                    FontAttributes="Bold" />
 
-            <Label Text="(lyhyt kuvaus sovelluksesta)" />
+            <Label Text="Ostoslista on yksinkertainen sovellus yhden pysyvän ostoslistan pitämiseen. Ostokset jaetaan kahteen ryhmään: Ostettavat ja Ostetut. Tiedot tallennetaan puhelimeen JSON-tiedostoon." />
+
+            <Label Text="Sovellus on tehty Karelia-ammattikorkeakoulun Mobiiliohjelmointi-kurssin (DT10048) harjoitustyönä .NET MAUI -tekniikalla ja MVVM-arkkitehtuurilla." />
 
             <Label Text="Käyttöohje"
                    FontSize="20"
                    FontAttributes="Bold" />
 
-            <Label Text="(miten sovellusta käytetään)" />
+            <Label Text="Lisää ostos: paina ”Lisää ostos”, kirjoita nimi ja halutessasi lisätiedot. Uusi ostos tulee Ostettavat-listan alkuun." />
+
+ <Label Text="Merkitse ostetuksi: paina kortin oikean reunan ✓-kohtaa. Ostos siirtyy Ostetut-listan loppuun. Kun painat uudelleen, ostos palaa Ostettavat-listan alkuun." />
+
+            <Label Text="Siirrä loppuun: pyyhkäise korttia oikealle. Ostos siirtyy oman ryhmänsä loppuun." />
+
+            <Label Text="Muokkaa tai poista: paina ostoksen nimeä. Muokkaa tietoja ja paina ”Tallenna”. Jos palaat ←-nuolella tallentamatta, muutokset eivät jää voimaan. ”Poista” poistaa ostoksen heti ilman vahvistusta." />
+
+ <Label Text="Tyhjennä ostetut: poistaa kaikki ostetut ostokset kerralla.)" />
 
         </VerticalStackLayout>
     </ScrollView>

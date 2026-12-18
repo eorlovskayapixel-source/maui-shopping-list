@@ -3,23 +3,18 @@ using CommunityToolkit.Mvvm.Input;
 using MauiDemoApp.Models;
 using MauiDemoApp.Services;
 
-
-
 namespace MauiDemoApp.ViewModels
 {
-    public partial class AddOstosViewModel: ObservableObject
+    public partial class AddOstosViewModel : ObservableObject
     {
         private readonly OstosRepo _repo;
-        
+
         [ObservableProperty]
         [NotifyCanExecuteChangedFor(nameof(SaveCommand))]
         private string _nimi = string.Empty;
 
-        [ObservableProperty]        
+        [ObservableProperty]
         private string _lisatiedot = string.Empty;
-
-        [ObservableProperty]        
-        private bool _pysyva;
 
         [ObservableProperty]
         private string _validationMessage = string.Empty;
@@ -41,29 +36,22 @@ namespace MauiDemoApp.ViewModels
             {
                 Id = _repo.GetNextId(),
                 Nimi = Nimi.Trim(),
-                Lisatiedot = Lisatiedot.Trim(),
-                Pysyva = Pysyva
+                Lisatiedot = Lisatiedot.Trim()
             };
 
-            try 
+            try
             {
                 await _repo.AddAsync(newOstos);
 
                 await Shell.Current.GoToAsync("..");
-            } 
-            catch (Exception ex) 
-            { 
+            }
+            catch (Exception ex)
+            {
                 ValidationMessage = $"Tallentaminen epäonnistui: {ex.Message}";
             }
 
-            
         }
 
-        [RelayCommand]
-        private async Task CancelAsync()//кнопки отмены не планирую пока, потом удалить метод
-        {
-            await Shell.Current.GoToAsync("..");
-        }
     }
 
 }

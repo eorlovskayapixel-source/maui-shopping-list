@@ -1,13 +1,11 @@
-﻿using MauiDemoApp.Views;
-using MauiDemoApp.ViewModels;
-
+﻿using MauiDemoApp.ViewModels;
 
 namespace MauiDemoApp
 {
     public partial class MainPage : ContentPage
     {
         private readonly MainViewModel _viewModel;
-         
+
         public MainPage(MainViewModel viewModel)
         {
             InitializeComponent();
@@ -21,8 +19,8 @@ namespace MauiDemoApp
             base.OnAppearing();
 
             _viewModel.LoadOstoksetCommand.Execute(null);
-            
+
         }
-        
+
     }
 }

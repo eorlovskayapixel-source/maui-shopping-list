@@ -12,7 +12,7 @@
                  Command="{Binding DeleteOstosCommand}" />
     </ContentPage.ToolbarItems>
     <Grid RowDefinitions="*,Auto"
-  Padding="20">
+          Padding="20">
         <VerticalStackLayout Grid.Row="0"
                      Spacing="16">
 
@@ -30,23 +30,7 @@
                         AutoSize="TextChanges"
                         MaximumHeightRequest="200"
                         Text="{Binding Lisatiedot}" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="28">
-
-                <HorizontalStackLayout Spacing="8">
-                    <CheckBox IsChecked="{Binding Pysyva}" />
-                    <Label Text="Pysyvä"
-               VerticalOptions="Center" />
-                </HorizontalStackLayout>
-
-                <HorizontalStackLayout Spacing="8">
-                    <CheckBox IsEnabled="False" />
-                    <Label Text="Ostettu"
-               VerticalOptions="Center" />
-                </HorizontalStackLayout>
-
-            </VerticalStackLayout>
+            </VerticalStackLayout>           
 
         </VerticalStackLayout>
 

@@ -26,17 +26,7 @@
                         MaximumHeightRequest="200"
                         Text="{Binding Lisatiedot}" />
             </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="28">
-
-                <HorizontalStackLayout Spacing="8">
-                    <CheckBox IsChecked="{Binding Pysyva}" />
-                    <Label Text="Pysyvä"
-               VerticalOptions="Center" />
-                </HorizontalStackLayout>
-
-            </VerticalStackLayout>
-
+            
         </VerticalStackLayout>
 
         <VerticalStackLayout Grid.Row="1" Spacing="4">

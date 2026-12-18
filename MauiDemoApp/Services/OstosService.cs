@@ -1,5 +1,5 @@
-﻿using System.Text.Json;
-using MauiDemoApp.Models;
+﻿using MauiDemoApp.Models;
+using System.Text.Json;
 
 namespace MauiDemoApp.Services;
 

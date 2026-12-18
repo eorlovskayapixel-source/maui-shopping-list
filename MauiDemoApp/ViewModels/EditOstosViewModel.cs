@@ -5,8 +5,8 @@ using MauiDemoApp.Services;
 
 namespace MauiDemoApp.ViewModels
 {
-   
-    public partial class EditOstosViewModel: ObservableObject, IQueryAttributable
+
+    public partial class EditOstosViewModel : ObservableObject, IQueryAttributable
     {
         private readonly OstosRepo _repo;
 
@@ -18,17 +18,11 @@ namespace MauiDemoApp.ViewModels
         private string _lisatiedot = string.Empty;
 
         [ObservableProperty]
-        private bool _pysyva;
-
-        [ObservableProperty]
         private string _validationMessage = string.Empty;
 
         private Ostos? _ostos;
 
         private Ostos? _originalOstos;
-
-
-
 
         public EditOstosViewModel(OstosRepo repository)
         {
@@ -37,15 +31,14 @@ namespace MauiDemoApp.ViewModels
 
         public void ApplyQueryAttributes(IDictionary<string, object> query)
         {
-            if (query.TryGetValue("Ostos", out object value))
-            { 
-                if (value is Ostos saatu) 
+            if (query.TryGetValue("Ostos", out object? value))
+            {
+                if (value is Ostos saatu)
                 {
                     this._originalOstos = saatu;
                     this._ostos = saatu.Copy();
                     this.Nimi = this._ostos.Nimi;
                     this.Lisatiedot = this._ostos.Lisatiedot;
-                    this.Pysyva = this._ostos.Pysyva;
 
                 }
             }
@@ -65,11 +58,9 @@ namespace MauiDemoApp.ViewModels
                 return;
             }
 
-
             this._ostos.Nimi = Nimi.Trim();
             this._ostos.Lisatiedot = Lisatiedot.Trim();
-            this._ostos.Pysyva = Pysyva;
-        
+
             try
             {
                 await _repo.UpdateAsync(this._ostos);
@@ -80,7 +71,6 @@ namespace MauiDemoApp.ViewModels
             {
                 ValidationMessage = $"Tallentaminen epäonnistui: {ex.Message}";
             }
-
 
         }
 

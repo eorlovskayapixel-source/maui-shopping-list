@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using MauiDemoApp.Models;
+﻿using MauiDemoApp.Models;
 
 namespace MauiDemoApp.Services
 {
@@ -18,13 +12,13 @@ namespace MauiDemoApp.Services
 
         public bool IsLoaded { get; private set; }
 
-        public OstosRepo (OstosService ostosService)
+        public OstosRepo(OstosService ostosService)
         {
             this._ostosService = ostosService;
         }
 
         //HELPERS//
-        private OstosRyhma HaeRyhma (Ostos ostos) 
+        private OstosRyhma HaeRyhma(Ostos ostos)
         {
             OstosRyhma ryhma = Ostettavat;
             if (ostos.Ostettu)
@@ -54,7 +48,7 @@ namespace MauiDemoApp.Services
 
             foreach (Ostos ostos in ostokset)
             {
-                if (ostos.Ostettu) 
+                if (ostos.Ostettu)
                     Ostetut.Add(ostos);
                 else Ostettavat.Add(ostos);
 
@@ -65,7 +59,7 @@ namespace MauiDemoApp.Services
 
         public async Task AddAsync(Ostos ostos)
         {
-            Ostettavat.Insert(0, ostos);            
+            Ostettavat.Insert(0, ostos);
             await SaveAsync();
         }
 
@@ -74,25 +68,25 @@ namespace MauiDemoApp.Services
             bool isFound = false;
             OstosRyhma ryhma = HaeRyhma(ostos);
 
-            for (int i = 0; i < ryhma.Count; i++) 
+            for (int i = 0; i < ryhma.Count; i++)
             {
-                if (ryhma[i].Id == ostos.Id) 
-                { 
+                if (ryhma[i].Id == ostos.Id)
+                {
                     ryhma[i] = ostos;
                     isFound = true;
                     break;
                 }
-            }            
-                
+            }
+
             if (isFound)
-            await SaveAsync();
+                await SaveAsync();
         }
 
         public async Task RemoveAsync(Ostos ostos)
         {
             OstosRyhma ryhma = HaeRyhma(ostos);
             if (ryhma.Remove(ostos))
-            await SaveAsync();
+                await SaveAsync();
         }
 
         public async Task ChangeGroupAsync(Ostos ostos)
@@ -101,7 +95,7 @@ namespace MauiDemoApp.Services
             if (ryhma.Remove(ostos))
             {
                 ostos.Ostettu = !ostos.Ostettu;
-                if (ryhma == Ostettavat)                 
+                if (ryhma == Ostettavat)
                     Ostetut.Insert((Ostetut.Count), ostos);
                 else
                     Ostettavat.Insert(0, ostos);
@@ -133,7 +127,7 @@ namespace MauiDemoApp.Services
             }
         }
 
-        private async Task SaveAsync() 
+        private async Task SaveAsync()
         {
             List<Ostos> list = AllGroupsToList();
             await _ostosService.SaveOstoksetAsync(list);
@@ -144,25 +138,20 @@ namespace MauiDemoApp.Services
             OstosRyhma ryhma = HaeRyhma(ostos);
             int index = ryhma.IndexOf(ostos);
 
-            if (index != (ryhma.Count - 1)) 
-            {                
-            ryhma.Move(index, (ryhma.Count - 1));                        
-            await SaveAsync();
+            if (index != (ryhma.Count - 1))
+            {
+                ryhma.Move(index, (ryhma.Count - 1));
+                await SaveAsync();
             }
         }
 
         public async Task RemoveAllOstetut()
         {
-            int oldAmount = Ostetut.Count;
-            for (int i = (Ostetut.Count-1); i>=0; i--) 
-            {
-                if (!Ostetut[i].Pysyva)
-                    Ostetut.Remove(Ostetut[i]);
-            }
-            if (oldAmount != Ostetut.Count)
+            if (Ostetut.Count == 0)
+                return;
+            Ostetut.Clear();
             await SaveAsync();
         }
-
 
     }
 }

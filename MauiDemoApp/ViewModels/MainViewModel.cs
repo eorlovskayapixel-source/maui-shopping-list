@@ -1,26 +1,22 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System.Collections.Specialized;
-using MauiDemoApp.Views;
 using MauiDemoApp.Models;
 using MauiDemoApp.Services;
+using MauiDemoApp.Views;
 using System.Collections.ObjectModel;
-
+using System.Collections.Specialized;
 
 namespace MauiDemoApp.ViewModels
 {
-    public partial class MainViewModel: ObservableObject
+    public partial class MainViewModel : ObservableObject
     {
         private readonly OstosRepo _repo;
 
-        public ObservableCollection<OstosRyhma> Ostokset { get; } = new(); 
-        
-        
+        public ObservableCollection<OstosRyhma> Ostokset { get; } = new();
+
         public int Ostettavat => _repo.Ostettavat.Count;
 
         public int Ostetut => _repo.Ostetut.Count;
-
-        
 
         [ObservableProperty]
         private string _pageTitle = "Ostoslista";
@@ -31,8 +27,8 @@ namespace MauiDemoApp.ViewModels
         [ObservableProperty]
         private bool _isLoading;
 
-        public MainViewModel(OstosRepo repo) 
-        { 
+        public MainViewModel(OstosRepo repo)
+        {
             this._repo = repo;
             Ostokset.Add(_repo.Ostettavat);
             Ostokset.Add(_repo.Ostetut);
@@ -41,33 +37,29 @@ namespace MauiDemoApp.ViewModels
             _repo.Ostetut.CollectionChanged += OnOstoksetChanged;
         }
 
-        
-
         [RelayCommand]
         private async Task LoadOstokset()
         {
-            if (IsLoading)//загрузку запускаем если загрузка еще не идет
+            if (IsLoading)
                 return;
-            try 
+            try
             {
                 IsLoading = true;
                 StatusMessage = "Ladataan...";
 
                 await _repo.LoadAsync();
-                StatusMessage = string.Empty; 
+                StatusMessage = string.Empty;
             }
-            catch (Exception ex) 
+            catch (Exception ex)
             {
-                StatusMessage = $"Lataaminen epäonnistui: {ex.Message}.";//в продакшн-версии сообщение надо будет поменять
+                StatusMessage = $"Lataaminen epäonnistui: {ex.Message}";
             }
-            finally 
-            { 
+            finally
+            {
                 IsLoading = false;
-               
+
             }
         }
-
-
 
         [RelayCommand]
         private async Task GoToAddOstos()
@@ -81,13 +73,11 @@ namespace MauiDemoApp.ViewModels
             await Shell.Current.GoToAsync(nameof(AboutPage));
         }
 
-        
-
         private void OnOstoksetChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
-            
             OnPropertyChanged(nameof(Ostettavat));
-            OnPropertyChanged(nameof(Ostetut));            
+            OnPropertyChanged(nameof(Ostetut));
+            RemoveAllOstetutCommand.NotifyCanExecuteChanged();
         }
 
         [RelayCommand]
@@ -108,13 +98,31 @@ namespace MauiDemoApp.ViewModels
             if (ostos == null)
                 return;
 
-            try { await _repo.ChangeGroupAsync(ostos); } 
-            catch (Exception ex) { StatusMessage = $"Toiminto epäonnistui: {ex.Message}."; }
-
-           
-
+            try { await _repo.ChangeGroupAsync(ostos); }
+            catch (Exception ex)
+            { StatusMessage = $"Toiminto epäonnistui: {ex.Message}"; }
         }
 
+        [RelayCommand(CanExecute = nameof(CanRemoveAllOstetut))]
+        private async Task RemoveAllOstetut()
+        {
+            try { await _repo.RemoveAllOstetut(); }
+            catch (Exception ex)
+            { StatusMessage = $"Toiminto epäonnistui: {ex.Message}"; }
+        }
+
+        [RelayCommand]
+        private async Task MoveToEnd(Ostos ostos)
+        {
+            try { await _repo.MoveToEndAsync(ostos); }
+            catch (Exception ex)
+            { StatusMessage = $"Toiminto epäonnistui: {ex.Message}"; }
+        }
+
+        private bool CanRemoveAllOstetut()
+        {
+            return !(Ostetut == 0);
+        }
 
     }
 }
