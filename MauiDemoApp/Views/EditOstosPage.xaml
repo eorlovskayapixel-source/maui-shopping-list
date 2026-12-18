@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiDemoApp.ViewModels"
+             x:Class="MauiDemoApp.Views.EditOstosPage"
+             x:DataType="viewmodels:EditOstosViewModel"
+             x:Name="EditOstos"
+             Title="Muokkaa ostosta"
+             HideSoftInputOnTapped="True">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="🗑 Poista"
+                 Command="{Binding DeleteOstosCommand}" />
+    </ContentPage.ToolbarItems>
+    <Grid RowDefinitions="*,Auto"
+  Padding="20">
+        <VerticalStackLayout Grid.Row="0"
+                     Spacing="16">
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Nimi"
+                    FontAttributes="Bold" />
+                <Entry Placeholder="esim. Peruna 2 kg" 
+                   Text="{Binding Nimi}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Lisätiedot"
+                    FontAttributes="Bold" />
+                <Editor Placeholder="esim. Lidl 2,5 €/kg"
+                        AutoSize="TextChanges"
+                        MaximumHeightRequest="200"
+                        Text="{Binding Lisatiedot}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="28">
+
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox IsChecked="{Binding Pysyva}" />
+                    <Label Text="Pysyvä"
+               VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox IsEnabled="False" />
+                    <Label Text="Ostettu"
+               VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="4">
+            <Label Text="{Binding ValidationMessage}"
+                    FontSize="12"
+                    TextColor="Red" />
+            <Button 
+                Text="Tallenna"
+                Command="{Binding SaveCommand}"/>
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

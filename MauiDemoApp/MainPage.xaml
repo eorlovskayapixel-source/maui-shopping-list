@@ -26,9 +26,7 @@
                         <Span Text="🛒 " />
                         <Span Text="{Binding Ostettavat}" TextColor="#008000" FontAttributes="Bold" />
                         <Span Text="  ·  ✓ " TextColor="Gray" />
-                        <Span Text="{Binding Ostetut}" TextColor="Gray" />
-                        <Span Text="  ·  Σ " TextColor="LightGray" />
-                        <Span Text="{Binding OstosMaara}" TextColor="LightGray" />
+                        <Span Text="{Binding Ostetut}" TextColor="Gray" />                        
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
@@ -39,15 +37,24 @@
                            HeightRequest="16"
                            WidthRequest="16" />
                 <Label Text="{Binding StatusMessage}"
-               FontSize="12"
-               TextColor="Gray" />
+                        FontSize="12"
+                        TextColor="Gray" />
             </HorizontalStackLayout>      
 
         </VerticalStackLayout>
 
         <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Ostokset}"
+                        IsGrouped="True"
                         EmptyView="Ostoksia ei ole vielä lisätty">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="models:OstosRyhma">
+                    <Label Text="{Binding Otsikko}"
+               FontAttributes="Bold"
+               Margin="0,12,0,4" />
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Ostos">
                     <Border Stroke="Green" 
@@ -58,6 +65,13 @@
                             Margin="0,0,0,8">
                         <Grid  ColumnDefinitions="*,70">
                             <VerticalStackLayout Grid.Column="0" Padding="12">
+
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=GoToEditOstosCommand, x:DataType=viewmodels:MainViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </VerticalStackLayout.GestureRecognizers>
+
                                 <Label Text="{Binding Nimi}"
                                        TextColor="Black"
                                        FontSize="20"
@@ -69,7 +83,12 @@
                                        LineBreakMode="TailTruncation"/>
                             </VerticalStackLayout>
                             <Grid Grid.Column="1" BackgroundColor="#E8F5E9">
-                            <Label Text="✓"
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=EditStatusCommand, x:DataType=viewmodels:MainViewModel}"
+        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                                <Label Text="✓"
                                    FontSize="32"
                                    TextColor="#A5D6A7"
                                    HorizontalOptions="Center" 
@@ -79,6 +98,7 @@
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
+            
             
         </CollectionView>
 

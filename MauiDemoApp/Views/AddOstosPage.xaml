@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MauiDemoApp.ViewModels"
              x:Class="MauiDemoApp.Views.AddOstosPage"
+             x:DataType="viewmodels:AddOstosViewModel"
              Title="Lisää ostos"
              HideSoftInputOnTapped="True">
     <Grid RowDefinitions="*,Auto"
@@ -20,21 +22,31 @@
                 <Label Text="Lisätiedot"
                         FontAttributes="Bold" />
                 <Editor Placeholder="esim. Lidl 2,5 €/kg"
-                        HeightRequest="120" 
-                        Text="{Binding Lisatiedot}"/>
+                        AutoSize="TextChanges"
+                        MaximumHeightRequest="200"
+                        Text="{Binding Lisatiedot}" />
             </VerticalStackLayout>
 
-            <HorizontalStackLayout Spacing="8">
-                <CheckBox IsChecked="{Binding Pysyva}"/>
-                <Label Text="Pysyvä"
-                        VerticalOptions="Center" />
-            </HorizontalStackLayout>
-            
+            <VerticalStackLayout Spacing="28">
+
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox IsChecked="{Binding Pysyva}" />
+                    <Label Text="Pysyvä"
+               VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
 
-        <Button Grid.Row="1"
-            Text="Tallenna"
-                Command="{Binding SaveCommand}"/>
+        <VerticalStackLayout Grid.Row="1" Spacing="4">
+            <Label Text="{Binding ValidationMessage}"
+             FontSize="12"
+             TextColor="Red" />
+            <Button 
+         Text="Tallenna"
+         Command="{Binding SaveCommand}"/>
+        </VerticalStackLayout>
 
     </Grid>
 </ContentPage>

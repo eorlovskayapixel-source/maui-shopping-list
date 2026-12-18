@@ -26,9 +26,11 @@ namespace MauiDemoApp
 
             builder.Services.AddTransient<MainViewModel>();
             builder.Services.AddTransient<AddOstosViewModel>();
+            builder.Services.AddTransient<EditOstosViewModel>();
 
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<AddOstosPage>();
+            builder.Services.AddTransient<EditOstosPage>();
 
             return builder.Build();
         }
